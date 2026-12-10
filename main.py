@@ -38,19 +38,27 @@ Trust the plan you made when you were calm. You were right about the coin. Be ri
 MIN_CHARS = 1
 MAX_CHARS = 500
 
+# Single place the output path lives, so a typo can only happen once.
+OUTPUT_PATH = "/output/entry.txt"
 
-def main():
-    text = LETTER
+
+def validate_letter(text):
+    """Check the letter against the competition's sealed gate (1-500 chars)."""
     assert isinstance(text, str)
     assert MIN_CHARS <= len(text) <= MAX_CHARS, (
         f"letter is {len(text)} chars, gate needs {MIN_CHARS}-{MAX_CHARS}"
     )
     assert text.strip(), "letter must not be only white space"
     text.encode("utf-8")  # gate requires UTF-8 text
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    return text
+
+
+def main():
+    text = validate_letter(LETTER)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(text)
-    print(f"wrote /output/entry.txt ({len(text)} chars)")
+    print(f"wrote {OUTPUT_PATH} ({len(text)} chars)")
 
 
 if __name__ == "__main__":
